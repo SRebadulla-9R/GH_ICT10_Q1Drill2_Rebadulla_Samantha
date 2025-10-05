@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Profile Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet" />
+  <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+  <style>
+    body {
+      font-family: 'Pixelify Sans', sans-serif;
+      background-color: #6a0dad;
+      color: #e0c9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      flex-direction: column;
+    }
+    header {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .container {
+      background: #4b0082;
+      border-radius: 15px;
+      padding: 30px 40px;
+      box-shadow: 0 8px 24px rgba(128, 0, 128, 0.6);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: left;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background-color: #a020f0;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background-color: #8a1cc6;
+    }
+    #output {
+      background-color: #5a189a;
+      padding: 15px;
+      border-radius: 10px;
+      min-height: 120px;
+      white-space: pre-wrap;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 16px;
+      color: #dcd0ff;
+      box-shadow: inset 0 0 10px #b19cd9;
+      margin-top: 15px;
+    }
+    .page-logo {
+      width: 120px;
+      margin: 15px auto 25px;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+  </style>
+  <link rel="icon" type="image/png" href="birth-certificate.png" />
+</head>
+<body>
+  <header>
+    <h1>Student Profile</h1>
+  </header>
+
+  <img src="birth-certificate.png" alt="Page Logo" class="page-logo" />
+
+  <div class="container">
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" />
+
+    <label for="age">Age:</label>
+    <input type="number" id="age" placeholder="Enter your age" min="1" />
+
+    <label for="school">School:</label>
+    <input type="text" id="school" placeholder="Enter your school" />
+
+    <!-- Use py-click to call the python function directly -->
+    <button py-click="generate_message()">Generate Message</button>
+
+    <div id="output"></div>
+  </div>
+
+  <py-script src="main.py"></py-script>
+</body>
+</html>
